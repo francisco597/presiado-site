@@ -44,7 +44,7 @@
     'palmer-ranch': 'Palmer Ranch', 'sarasota': 'Sarasota'
   });
 
-  var A = { service: PRE_SERVICE, city: PRE_CITY, address: '', name: '', phone: '', email: '', notes: '', sms: false, ask: '' };
+  var A = { service: PRE_SERVICE, city: PRE_CITY, address: '', zip: '', name: '', phone: '', email: '', notes: '', sms: false, ask: '' };
   var step = 0, sent = false, asked = {}, freeAsk = false, started = false;
 
   /* =====================================================================
@@ -275,6 +275,7 @@
     if (!document.getElementById('pxcN')) return;
     A.name = val('pxcN'); A.phone = val('pxcP'); A.email = val('pxcE');
     A.address = val('pxcA') || A.address;
+    A.zip = val('pxcZ') || A.zip;
     A.notes = val('pxcD'); A.ask = val('pxcQ') || A.ask;
     var s = document.getElementById('pxcS'); A.sms = !!(s && s.checked);
   }
@@ -343,9 +344,10 @@
       f.innerHTML =
         (freeAsk ? '<div class="pxc-f"><input id="pxcQ" type="text" placeholder="Your question" value="' + esc(A.ask) + '"></div>' : '') +
         '<div class="pxc-f"><input id="pxcA" type="text" placeholder="Property address" autocomplete="street-address" value="' + esc(A.address) + '"></div>' +
+        '<div class="pxc-f"><input id="pxcZ" type="text" placeholder="ZIP code" autocomplete="postal-code" inputmode="numeric" maxlength="5" value="' + esc(A.zip) + '"></div>' +
         '<div class="pxc-f"><input id="pxcN" type="text" placeholder="Your name" autocomplete="name" value="' + esc(A.name) + '"></div>' +
         '<div class="pxc-f"><input id="pxcP" type="tel" placeholder="Phone" autocomplete="tel" inputmode="tel" value="' + esc(A.phone) + '"></div>' +
-        '<div class="pxc-f"><input id="pxcE" type="email" placeholder="Email (optional)" autocomplete="email" value="' + esc(A.email) + '"></div>' +
+        '<div class="pxc-f"><input id="pxcE" type="email" placeholder="Email" autocomplete="email" value="' + esc(A.email) + '"></div>' +
         '<div class="pxc-f"><input id="pxcD" type="text" placeholder="Anything we should know? (optional)" value="' + esc(A.notes) + '"></div>' +
         '<input class="pxc-hp" id="pxcHP" tabindex="-1" autocomplete="off" placeholder="Leave blank">' +
         '<label class="pxc-sms"><input type="checkbox" id="pxcS"' + (A.sms ? ' checked' : '') + '><span>It\'s OK to text me about this project.</span></label>' +
@@ -361,9 +363,17 @@
     stash();
     if (document.getElementById('pxcHP').value) return;           // honeypot
     if (!A.name) { err.textContent = 'Please add your name.'; return; }
-    if (A.phone.replace(/\D/g, '').length < 10 && !A.email) {
-      err.textContent = 'Please add a phone number or an email so we can reach you.'; return;
+    // El CRM exige telefono Y email (validateFormSubmission_, regla 5): pedir solo uno hacia que
+    // un envio real sin email se rechazara en el servidor (2026-11-27, GO26-03).
+    if (A.phone.replace(/\D/g, '').length < 10) {
+      err.textContent = 'Please add a phone number so we can reach you.'; return;
     }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(A.email)) {
+      err.textContent = 'Please add a valid email so we can send your estimate details.'; return;
+    }
+    // ZIP de 5 digitos: el CRM descarta un envio sin ZIP ni direccion y contesta
+    // {status:'ok'} SIN lead_id. Pedirlo aqui evita que un cliente real se pierda.
+    if (!/^\d{5}$/.test(A.zip)) { err.textContent = 'Please enter a valid 5-digit ZIP code.'; return; }
     err.textContent = ''; btn.disabled = true; btn.textContent = 'Sending…';
 
     // Las preguntas que hizo van en las notas: son la señal que decide, a los
@@ -371,7 +381,7 @@
     var qs = Object.keys(asked);
     var payload = Object.assign({
       name: A.name, phone: A.phone, email: A.email, city: A.city, service: A.service,
-      address: A.address, referral_source: 'Website chat',
+      address: A.address, zip: A.zip, referral_source: 'Website chat',
       notes: (A.ask ? 'QUESTION: ' + A.ask + ' — ' : '') + (A.notes ? A.notes + ' — ' : '') +
              'Captured by website chat (' + A.service + ', ' + A.city + ')' +
              (qs.length ? ' — asked about: ' + qs.join(', ') : ''),
@@ -379,11 +389,13 @@
     }, utm(), { landing_path: location.pathname, referrer: document.referrer || 'direct' });
 
     // text/plain = petición simple (sin preflight) y la respuesta del CRM se puede leer.
-    // El CRM devuelve lead_id SOLO si aceptó el lead; a un rechazo (spam) le contesta
+    // El CRM devuelve lead_id SOLO si aceptó el lead; a un rechazo le contesta
     // {status:'ok'} sin lead_id. La conversión de Ads cuenta solo leads aceptados.
-    // Resultado:  lead_id -> gracias + conversión · {status:'ok'} sin lead_id (rechazo) -> gracias,
-    // sin conversión (no se le avisa al bot) · error, red o respuesta ilegible -> NO se confirma:
-    // se pide llamar o reintentar. Una respuesta tardía se sigue midiendo mientras la página siga
+    // Resultado:  lead_id -> gracias + conversión · {status:'ok'} sin lead_id (rechazo) -> NO se
+    // confirma: se pide llamar o reintentar (2026-11-27: antes decía "gracias" y un cliente real
+    // rechazado —sin ZIP, sin email— se perdía en silencio; los bots no corren este widget, postean
+    // directo, así que no hay a quién "no avisarle") · error, red o respuesta ilegible -> NO se
+    // confirma: se pide llamar o reintentar. Una respuesta tardía se sigue midiendo mientras la página siga
     // abierta (la conversión no depende del tiempo de espera).
     var lento = setTimeout(function () {
       if (!sent) err.textContent = 'Still sending… If this takes too long, call ' + PHONE + '.';
@@ -394,7 +406,7 @@
       .then(function (res) {
         clearTimeout(lento);
         if (res && res.lead_id) { medir(res.lead_id); return done(); }
-        if (res && res.status === 'ok') return done();                 // rechazo: gracias, sin medir
+        // {status:'ok'} sin lead_id = el CRM NO creó el lead -> no se confirma (cae a fallo()).
         fallo();
       })
       .catch(function () { clearTimeout(lento); fallo(); });
