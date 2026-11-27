@@ -16,6 +16,16 @@
       "source": "/water-damage-ceiling-repair-sarasota",
       "destination": "/ceiling-repair-sarasota",
       "permanent": true
+    },
+    {
+      "source": "/cabinet-painting-sarasota",
+      "destination": "/interior-painting-sarasota",
+      "permanent": true
+    },
+    {
+      "source": "/cabinet-painting-siesta-key",
+      "destination": "/interior-painting-siesta-key",
+      "permanent": true
     }
   ],
   "headers": [

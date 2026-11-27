@@ -20,7 +20,7 @@
   var PHONE = '(941) 704-3464', TEL = '+19417043464';
 
   var SERVICES = ['Interior Painting', 'Exterior Painting', 'Drywall Repair', 'Drywall Finishing (Level 4/5)',
-                  'Popcorn / Ceiling Removal', 'Water Damage Repair', 'Cabinet Painting', 'Something else'];
+                  'Popcorn / Ceiling Removal', 'Water Damage Repair', 'Something else'];
   var CITIES = ['Sarasota', 'Longboat Key', 'Siesta Key', 'Lakewood Ranch', 'Palmer Ranch',
                 'Bradenton', 'Venice', 'Nokomis / Osprey', 'Other'];
   /* El paso de plazo se retiro el 2026-09-01 (carga cero: se cambian campos, no se
@@ -35,7 +35,7 @@
   }
   var PRE_SERVICE = guess(SERVICES, {
     'interior-painting': 'Interior Painting', 'exterior-painting': 'Exterior Painting',
-    'cabinet-painting': 'Cabinet Painting', 'drywall-finishing': 'Drywall Finishing (Level 4/5)',
+    'drywall-finishing': 'Drywall Finishing (Level 4/5)',
     'ceiling-repair': 'Popcorn / Ceiling Removal', 'water-damage': 'Water Damage Repair',
     'hurricane-storm-damage': 'Water Damage Repair', 'drywall-repair': 'Drywall Repair'
   });
@@ -64,17 +64,15 @@
   var COST = {
     'Interior Painting': 'Interior painting in Sarasota typically runs <b>$2.80&ndash;$6.50 per sq ft</b>. A single bedroom usually lands $350&ndash;$650; a full 3&ndash;4 bedroom home $4,500&ndash;$9,000, including premium paint, prep and priming.',
     'Exterior Painting': 'Exterior painting typically runs <b>$1.50&ndash;$4.50 per sq ft</b> of paintable surface. A 2,000 sq ft home usually lands $3,500&ndash;$7,000. Surface condition, number of stories and stucco vs siding move the number.',
-    'Cabinet Painting': 'Cabinet painting typically runs <b>$2,500&ndash;$6,500</b>. A standard kitchen of 30&ndash;40 doors usually lands $3,500&ndash;$5,500 with full prep, primer and two finish coats.',
     'Popcorn / Ceiling Removal': 'Popcorn removal with a smooth refinish runs <b>$500&ndash;$1,500 per room</b>. Small ceiling patches run $200&ndash;$450, and larger repairs or water-stain refinishing $450&ndash;$1,200.',
     'Water Damage Repair': 'A contained water-stain refinish typically runs <b>$250&ndash;$600</b>. Cutting out and replacing a failed drywall section with texture match and paint runs $600&ndash;$1,800. Larger areas run higher.',
     'Drywall Repair': 'A single room with light drywall repair plus painting typically runs <b>$1,200&ndash;$2,800</b>. Bigger scopes &mdash; water damage, popcorn removal, a full skim coat plus repaint &mdash; run $3,000&ndash;$8,000+.',
     'Drywall Finishing (Level 4/5)': 'A single room with drywall work plus painting typically runs <b>$1,200&ndash;$2,800</b>. Full-room skim coating to a Level 5 finish plus repaint runs $3,000&ndash;$8,000+, depending on square footage and wall condition.',
-    _: 'It depends on the scope. As reference points: a small ceiling or drywall patch starts around $200&ndash;$450, interior painting runs $2.80&ndash;$6.50 per sq ft, and a kitchen cabinet repaint $2,500&ndash;$6,500.'
+    _: 'It depends on the scope. As reference points: a small ceiling or drywall patch starts around $200&ndash;$450, and interior painting runs $2.80&ndash;$6.50 per sq ft.'
   };
 
   var TIME = {
     'Interior Painting': 'A single room takes 1&ndash;2 days. A full 3&ndash;4 bedroom interior usually takes 4&ndash;7 days. Your proposal commits to a specific timeline in writing before work begins.',
-    'Cabinet Painting': '3&ndash;5 business days. We remove every door and drawer front, prep and sand, apply primer and finish coats in a controlled environment, then reinstall. Kitchen access is limited while we work.',
     'Popcorn / Ceiling Removal': 'Small patches and stain refinishing take 1&ndash;2 days including drying time. Popcorn removal with a smooth refinish takes 2&ndash;4 days per room. Water damage with replacement runs 3&ndash;5 days.',
     'Water Damage Repair': 'A contained stain refinish takes 1&ndash;2 days including drying time. Cut out, replace, texture-match and paint runs 2&ndash;4 days. Multiple damaged areas run longer.',
     'Drywall Repair': 'A single-room repair with paint is usually 1&ndash;3 days. Bigger scopes &mdash; water damage, popcorn removal, a full skim coat &mdash; run 3&ndash;5 days including drying time.',
@@ -101,10 +99,6 @@
         a: 'Yes. We work directly from HOA-approved palettes and match approved colors precisely &mdash; we do it regularly in Longboat Key, Lakewood Ranch, Palmer Ranch and Siesta Key.' },
       { k: 'stucco', q: 'Do you paint stucco?',
         a: 'Stucco is our specialty in this market. We prepare, prime and paint it with Florida-rated coatings chosen to bridge hairline cracks and resist moisture.' }
-    ],
-    'Cabinet Painting': [
-      { k: 'worth', q: 'Is painting better than replacing?',
-        a: 'In most cases yes. Painting delivers the full kitchen transformation at 20&ndash;30% of the cost of replacement &mdash; homeowners here typically save $12,000&ndash;$30,000 &mdash; with a sprayed, factory-quality finish.' }
     ],
     'Popcorn / Ceiling Removal': [
       { k: 'asbestos', q: 'What about asbestos testing?',
@@ -140,7 +134,7 @@
     { k: 'estimate', q: 'What happens at the estimate?',
       a: 'It is free and there is no pressure. We walk the space with you, take measurements and photos, and send back one itemized written proposal &mdash; scope, products, timeline and price &mdash; so you can compare it against anything else you are looking at.' },
     { k: 'paint', q: 'What products do you use?',
-      a: 'Sherwin-Williams and Benjamin Moore only &mdash; Emerald, Duration, SuperPaint and Regal Select, plus Emerald Urethane Trim Enamel on cabinets. They carry their own manufacturer warranty on the coating system.' },
+      a: 'Sherwin-Williams and Benjamin Moore only &mdash; Emerald, Duration, SuperPaint and Regal Select. They carry their own manufacturer warranty on the coating system.' },
     { k: 'both', q: 'Do you do drywall and painting together?',
       a: 'That is our core: drywall and painting done as one system, not two problems. One proposal, one crew, one inspection at the end &mdash; nobody pointing fingers over the seam that shows up after primer.' },
     { k: 'pay', q: 'How does payment work?',
