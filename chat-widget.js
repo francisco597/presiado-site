@@ -275,7 +275,7 @@
     if (!document.getElementById('pxcN')) return;
     A.name = val('pxcN'); A.phone = val('pxcP'); A.email = val('pxcE');
     A.address = val('pxcA') || A.address;
-    A.zip = val('pxcZ') || A.zip;
+    A.zip = val('pxcZ');                  // borrado = vacio: la validacion lo vuelve a pedir (GO26-03)
     A.notes = val('pxcD'); A.ask = val('pxcQ') || A.ask;
     var s = document.getElementById('pxcS'); A.sms = !!(s && s.checked);
   }
