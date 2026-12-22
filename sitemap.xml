@@ -4,7 +4,7 @@
   <!-- Homepage -->
   <url>
     <loc>https://presiadohomegroup.com/</loc>
-    <lastmod>2026-10-02</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
@@ -12,19 +12,19 @@
   <!-- Conversion Routes -->
   <url>
     <loc>https://presiadohomegroup.com/about</loc>
-    <lastmod>2026-10-02</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://presiadohomegroup.com/contact</loc>
-    <lastmod>2026-09-01</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://presiadohomegroup.com/estimate</loc>
-    <lastmod>2026-09-01</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -32,81 +32,94 @@
   <!-- Service Pages -->
   <url>
     <loc>https://presiadohomegroup.com/interior-painting-sarasota</loc>
-    <lastmod>2026-09-29</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://presiadohomegroup.com/exterior-painting-sarasota</loc>
-    <lastmod>2026-09-29</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://presiadohomegroup.com/drywall-repair-sarasota</loc>
-    <lastmod>2026-09-01</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.95</priority>
   </url>
   <url>
     <loc>https://presiadohomegroup.com/ceiling-repair-sarasota</loc>
-    <lastmod>2026-10-02</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.95</priority>
   </url>
   <url>
     <loc>https://presiadohomegroup.com/drywall-repair-painting-sarasota</loc>
-    <lastmod>2026-09-01</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.95</priority>
   </url>
   <url>
     <loc>https://presiadohomegroup.com/drywall-finishing-sarasota</loc>
-    <lastmod>2026-09-01</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://presiadohomegroup.com/texture-matching-sarasota</loc>
-    <lastmod>2026-09-24</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://presiadohomegroup.com/hurricane-storm-damage-repair-sarasota</loc>
-    <lastmod>2026-09-01</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://presiadohomegroup.com/master-bathroom-transformation-sarasota</loc>
-    <lastmod>2026-07-28</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+  </url>
+
+  <url>
+    <loc>https://presiadohomegroup.com/popcorn-ceiling-removal-sarasota</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.95</priority>
+  </url>
+  <url>
+    <loc>https://presiadohomegroup.com/ceiling-check</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
   </url>
 
   <!-- Location Pages -->
   <url>
     <loc>https://presiadohomegroup.com/interior-painting-siesta-key</loc>
-    <lastmod>2026-10-02</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://presiadohomegroup.com/painters-longboat-key</loc>
-    <lastmod>2026-09-29</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://presiadohomegroup.com/interior-painting-lakewood-ranch</loc>
-    <lastmod>2026-09-29</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://presiadohomegroup.com/painters-and-drywall-palmer-ranch</loc>
-    <lastmod>2026-09-01</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -127,7 +140,7 @@
 
   <url>
     <loc>https://presiadohomegroup.com/how-to-choose-a-painter-sarasota-fl</loc>
-    <lastmod>2026-08-15</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
