@@ -343,11 +343,11 @@
       f.className = 'pxc-form';
       f.innerHTML =
         (freeAsk ? '<div class="pxc-f"><input id="pxcQ" type="text" placeholder="Your question" value="' + esc(A.ask) + '"></div>' : '') +
-        '<div class="pxc-f"><input id="pxcA" type="text" placeholder="Property address" autocomplete="street-address" value="' + esc(A.address) + '"></div>' +
-        '<div class="pxc-f"><input id="pxcZ" type="text" placeholder="ZIP code" autocomplete="postal-code" inputmode="numeric" maxlength="5" value="' + esc(A.zip) + '"></div>' +
+        '<div class="pxc-f"><input id="pxcA" type="text" placeholder="Property address (optional)" autocomplete="street-address" value="' + esc(A.address) + '"></div>' +
+        '<div class="pxc-f"><input id="pxcZ" type="text" placeholder="ZIP code (optional)" autocomplete="postal-code" inputmode="numeric" maxlength="5" value="' + esc(A.zip) + '"></div>' +
         '<div class="pxc-f"><input id="pxcN" type="text" placeholder="Your name" autocomplete="name" value="' + esc(A.name) + '"></div>' +
         '<div class="pxc-f"><input id="pxcP" type="tel" placeholder="Phone" autocomplete="tel" inputmode="tel" value="' + esc(A.phone) + '"></div>' +
-        '<div class="pxc-f"><input id="pxcE" type="email" placeholder="Email" autocomplete="email" value="' + esc(A.email) + '"></div>' +
+        '<div class="pxc-f"><input id="pxcE" type="email" placeholder="Email (optional)" autocomplete="email" value="' + esc(A.email) + '"></div>' +
         '<div class="pxc-f"><input id="pxcD" type="text" placeholder="Anything we should know? (optional)" value="' + esc(A.notes) + '"></div>' +
         '<input class="pxc-hp" id="pxcHP" tabindex="-1" autocomplete="off" placeholder="Leave blank">' +
         '<label class="pxc-sms"><input type="checkbox" id="pxcS"' + (A.sms ? ' checked' : '') + '><span>It\'s OK to text me about this project.</span></label>' +
@@ -363,17 +363,17 @@
     stash();
     if (document.getElementById('pxcHP').value) return;           // honeypot
     if (!A.name) { err.textContent = 'Please add your name.'; return; }
-    // El CRM exige telefono Y email (validateFormSubmission_, regla 5): pedir solo uno hacia que
-    // un envio real sin email se rechazara en el servidor (2026-11-27, GO26-03).
+    // Obligatorios: nombre, telefono y ciudad (owner 2026-12-21, T-212000). El CRM v26 acepta el resto vacio;
+    // un CRM anterior los rechaza en silencio: desplegar el CRM ANTES que este archivo.
     if (A.phone.replace(/\D/g, '').length < 10) {
       err.textContent = 'Please add a phone number so we can reach you.'; return;
     }
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(A.email)) {
-      err.textContent = 'Please add a valid email so we can send your estimate details.'; return;
+    if (A.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(A.email)) {
+      err.textContent = 'Please check your email address, or leave it blank.'; return;
     }
-    // ZIP de 5 digitos: el CRM descarta un envio sin ZIP ni direccion y contesta
-    // {status:'ok'} SIN lead_id. Pedirlo aqui evita que un cliente real se pierda.
-    if (!/^\d{5}$/.test(A.zip)) { err.textContent = 'Please enter a valid 5-digit ZIP code.'; return; }
+    // ZIP opcional; si se escribe, 5 digitos. (Antes del CRM v26 se descartaba y contestaba
+    // {status:'ok'} SIN lead_id.)
+    if (A.zip && !/^\d{5}$/.test(A.zip)) { err.textContent = 'Please enter a 5-digit ZIP code, or leave it blank.'; return; }
     err.textContent = ''; btn.disabled = true; btn.textContent = 'Sending…';
 
     // Las preguntas que hizo van en las notas: son la señal que decide, a los

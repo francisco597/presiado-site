@@ -595,8 +595,8 @@
           </div>
           <div class="form-row-2" style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px;">
             <div class="field-group">
-              <label class="field-label" for="f-email">Email Address <span style="color:var(--gold)">*</span></label>
-              <input class="field-input" type="email" id="f-email" name="entry.772175382" placeholder="you@example.com" required="">
+              <label class="field-label" for="f-email">Email Address (optional)</label>
+              <input class="field-input" type="email" id="f-email" name="entry.772175382" placeholder="you@example.com">
               <span class="field-error" id="err-email">Please enter a valid email</span>
             </div>
             <div class="field-group">
@@ -613,8 +613,8 @@
           </div>
           <div class="form-row-2" style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px;">
             <div class="field-group">
-              <label class="field-label" for="f-service">Service Needed <span style="color:var(--gold)">*</span></label>
-              <select class="field-input field-select" id="f-service" name="entry.248796864" required="">
+              <label class="field-label" for="f-service">Service Needed (optional)</label>
+              <select class="field-input field-select" id="f-service" name="entry.248796864">
                 <option value="" disabled="" selected="">Select a service</option>
                 <option>Interior Painting</option>
                 <option>Exterior Painting</option>
@@ -628,13 +628,13 @@
               <span class="field-error" id="err-service">Please select a service</span>
             </div>
             <div class="field-group" style="grid-column:1/-1">
-              <label class="field-label" for="f-address">Property Address <span style="color:var(--gold)">*</span></label>
-              <input class="field-input" type="text" id="f-address" name="address" placeholder="1234 Main St, Sarasota FL 34231" required="">
+              <label class="field-label" for="f-address">Property Address (optional)</label>
+              <input class="field-input" type="text" id="f-address" name="address" placeholder="1234 Main St, Sarasota FL 34231">
               <span class="field-error" id="err-address">Please enter the property address</span>
             </div>
             <div class="field-group">
-              <label class="field-label" for="f-zip">ZIP Code <span style="color:var(--gold)">*</span></label>
-              <input class="field-input" type="text" id="f-zip" name="zip" inputmode="numeric" pattern="[0-9]{5}" maxlength="5" placeholder="34231" required="">
+              <label class="field-label" for="f-zip">ZIP Code (optional)</label>
+              <input class="field-input" type="text" id="f-zip" name="zip" inputmode="numeric" pattern="[0-9]{5}" maxlength="5" placeholder="34231">
               <span class="field-error" id="err-zip">Please enter a valid 5-digit ZIP code.</span>
             </div>
             <div class="field-group">
@@ -809,11 +809,9 @@
       var FIELDS=[
         {id:'f-name',check:function(v){return v.trim().length>1}},
         {id:'f-phone',check:function(v){return v.replace(/\D/g,'').length>=10}},
-        {id:'f-email',check:function(v){return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)}},
+        {id:'f-email',check:function(v){v=v.trim();return v===''||/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)}},
         {id:'f-area',check:function(v){return v!==''}},
-        {id:'f-service',check:function(v){return v!==''}},
-        {id:'f-address',check:function(v){return v.trim().length>4}},
-        {id:'f-zip',check:function(v){return /^\d{5}$/.test(v.trim())}}
+        {id:'f-zip',check:function(v){v=v.trim();return v===''||/^\d{5}$/.test(v)}}
       ];
 
       function validate(){
