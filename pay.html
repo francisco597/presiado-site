@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pay online | Presiado Home</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="origin">
+<link rel="icon" href="/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=DM+Sans:wght@400;500;700&family=Roboto+Condensed:wght@400;700&display=swap" rel="stylesheet">
+<script src="https://js.stripe.com/v3/"></script>
+<style>
+  :root{--charcoal:#1C1C1C;--gold:#C6A768;--offwhite:#F8F7F4;--cream:#F5F0E6;--graphite:#333333;--hairline:#E3DED4}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--cream);color:var(--graphite);font:16px/1.7 "DM Sans",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:600px;margin:0 auto;padding-bottom:40px}
+  header{background:var(--charcoal);padding:26px 28px 22px}
+  .logo{display:block;height:46px;width:auto;max-width:100%}
+  .trust{font:400 11px/1.5 "Roboto Condensed",Arial,sans-serif;text-transform:uppercase;letter-spacing:1px;color:var(--offwhite);padding-top:12px}
+  main{background:var(--offwhite);padding:30px 28px;border-left:3px solid var(--gold)}
+  h1{font:600 34px/1.2 "Cormorant Garamond",Arial,serif;margin:0 0 18px;color:var(--charcoal)}
+  .eyebrow{font:400 12px/1.5 "Roboto Condensed",Arial,sans-serif;text-transform:uppercase;letter-spacing:1px;margin:0}
+  .amount{font:600 32px/1.2 "Cormorant Garamond",Arial,serif;color:var(--charcoal);margin:2px 0 0;font-variant-numeric:lining-nums}
+  .due{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;border-top:1px solid var(--hairline);border-bottom:1px solid var(--hairline);padding:16px 0;margin-bottom:24px}
+  .due .ref{font-weight:500;color:var(--charcoal);margin:2px 0 0}
+  .due>div:last-child{text-align:right}
+  dl{margin:0 0 24px}
+  dl div{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-bottom:1px solid var(--hairline)}
+  dd{margin:0;font-weight:500;color:var(--charcoal);font-variant-numeric:tabular-nums}
+  dl div:last-child{font-size:19px;font-weight:700;color:var(--charcoal)}
+  dl div:last-child dd{font-weight:700}
+  button{width:100%;margin-top:18px;padding:16px 24px;border:1px solid var(--gold);border-radius:0;cursor:pointer;background:var(--gold);color:var(--charcoal);font:700 16px/1.4 "DM Sans",Arial,sans-serif}
+  button.alt{background:none;border-color:var(--charcoal);font-weight:500;margin-top:12px}
+  button:disabled{opacity:.5;cursor:wait}
+  button:focus-visible,a:focus-visible{outline:2px solid var(--charcoal);outline-offset:3px}
+  .err{background:#FBF2F2;border-left:3px solid #A33;padding:12px 15px;margin:18px 0 0;color:#7A2222}
+  .test{background:var(--cream);padding:9px 14px;font-size:14px;margin:0 0 20px}
+  .note{font-size:14px;line-height:1.6;margin:24px 0 0}
+  footer{padding:22px 28px;font-size:14px;text-align:center}
+  footer a{color:var(--charcoal);font-weight:500}
+  [hidden]{display:none!important}
+  @media(max-width:480px){header{padding:22px 20px 18px}main{padding:26px 20px}h1{font-size:30px}.trust{letter-spacing:.6px;font-size:10px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <img class="logo" src="/images/presiado-logo-horizontal-gold.svg" alt="Presiado Home" width="194" height="46">
+    <div class="trust">Painting &middot; Drywall &middot; Remodeling | Sarasota, FL &middot; Insured</div>
+  </header>
+  <main>
+    <p class="test" id="test" hidden>Test mode. No real charge is made.</p>
+    <h1>Pay online</h1>
+    <p id="load">Loading your invoice&hellip;</p>
+    <div class="due" id="due" hidden>
+      <div><p class="eyebrow">Invoice</p><p class="ref" id="ref"></p></div>
+      <div><p class="eyebrow">Invoice amount</p><p class="amount" id="base"></p></div>
+    </div>
+    <section id="s1" hidden>
+      <div id="card"></div>
+      <button id="review" disabled>Review total</button>
+    </section>
+    <section id="s2" hidden>
+      <dl>
+        <div><dt>Invoice amount</dt><dd id="b"></dd></div>
+        <div><dt>Credit card surcharge</dt><dd id="f"></dd></div>
+        <div><dt>Total</dt><dd id="t"></dd></div>
+      </dl>
+      <button id="pay"></button>
+      <button id="back" class="alt">Cancel and pay another way</button>
+    </section>
+    <section id="s3" hidden><p id="done" role="status"></p><button id="again" class="alt" hidden>Pay by card instead</button></section>
+    <p class="err" id="err" role="alert" hidden></p>
+    <p class="note" id="note" hidden>Credit card payments include a surcharge of up to 3%, never more than our cost of card acceptance. The surcharge amount is shown before you pay. Debit and prepaid cards are not accepted online &mdash; you may pay by Zelle or check at no additional cost.</p>
+  </main>
+  <footer>Presiado Home Improvement LLC &middot; Sarasota, FL &middot; Insured<br>
+    Questions? <a href="tel:+19417043464">(941) 704-3464</a></footer>
+</div>
+<script>
+(function(){
+  var P=new URLSearchParams(location.search),link={i:P.get('i')||'',k:P.get('k')||''},q,stripe,els;
+  var $=function(i){return document.getElementById(i)};
+  var usd=function(c){return (c/100).toLocaleString('en-US',{style:'currency',currency:'USD'})};
+  function show(n){['s1','s2','s3'].forEach(function(s){$(s).hidden=s!==n});$('note').hidden=n==='s3';if(n!=='s1')$('due').scrollIntoView({block:'start'})}
+  function fail(m){$('err').textContent=m||'';$('err').hidden=!m}
+  function finish(m,again){$('done').textContent=m;$('again').hidden=!again;show('s3')}
+  async function api(op,extra){
+    var r,j;
+    try{r=await fetch('/api/pay',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.assign({op:op},link,extra))});j=await r.json()}
+    catch(x){throw Error('Connection problem. Please try again.')}
+    if(!r.ok)throw Error(typeof j.error==='string'?j.error:'Something went wrong. Please try again or call us at (941) 704-3464.');
+    return j;
+  }
+  async function run(b,f){fail('');b.disabled=true;try{await f()}catch(x){fail(x.message)}b.disabled=false}
+  function paid(){finish('Thank you. We received your payment of '+usd(q.total)+'. Your receipt is on its way by email.')}
+
+  (async function(){
+    try{
+      var c=await api('info');
+      $('load').hidden=true;$('test').hidden=c.mode!=='test';
+      $('ref').textContent=c.ref;$('base').textContent=usd(c.base);$('due').hidden=false;
+      if(c.state==='paid')return finish('This invoice is already paid. Thank you.');
+      if(c.state==='processing')return finish('Your payment is being processed. There is nothing else to do.');
+      if(c.state!=='open')return finish('This payment link is closed. Please call us at (941) 704-3464.');
+      if(!window.Stripe)throw Error('The card form could not load. Please refresh the page.');
+      stripe=Stripe(c.pk);
+      els=stripe.elements({mode:'payment',amount:c.base,currency:'usd',paymentMethodTypes:['card'],paymentMethodCreation:'manual',
+        fonts:[{cssSrc:'https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&display=swap'}],
+        appearance:{variables:{colorPrimary:'#C6A768',colorText:'#1C1C1C',colorDanger:'#7A2222',fontFamily:'"DM Sans", Arial, sans-serif',borderRadius:'0px',fontSizeBase:'16px'}}});
+      var p=els.create('payment',{wallets:{applePay:'never',googlePay:'never',link:'never'}});
+      p.on('ready',function(){$('review').disabled=false});
+      p.on('loaderror',function(){fail('The card form could not load. Please refresh the page.')});
+      show('s1');p.mount('#card');
+    }catch(x){$('load').hidden=true;fail(x.message)}
+  })();
+
+  $('review').onclick=function(){run(this,async function(){
+    var s=await els.submit();if(s.error)return;
+    var m=await stripe.createPaymentMethod({elements:els});if(m.error)throw Error(m.error.message);
+    q=await api('quote',{pm:m.paymentMethod.id});
+    $('b').textContent=usd(q.base);$('f').textContent=usd(q.fee);$('t').textContent=usd(q.total);$('pay').textContent='Pay '+usd(q.total);show('s2');
+  })};
+  $('pay').onclick=function(){$('back').disabled=true;run(this,async function(){
+    try{
+      var r=await api('pay',{pm:q.pm,total:q.total});
+      if(r.status==='requires_action'){
+        var a=await stripe.handleNextAction({clientSecret:r.client_secret});
+        if(a.error)throw Error(a.error.message);
+        r.status=a.paymentIntent.status;
+      }
+      if(r.status==='processing')return finish('Your payment is being processed. There is nothing else to do.');
+      if(r.status!=='succeeded')throw Error('The payment was not completed. Please try another card.');
+      paid();
+    }catch(x){
+      // Never offer a second payment without asking first whether this one went through.
+      var c=await api('info').catch(function(){return null});
+      if(!c){throw Error("We couldn't confirm the result. Before trying again, please refresh this page or call us at (941) 704-3464.")}
+      if(c.state==='paid')return paid();
+      if(c.state==='processing')return finish('Your payment is being processed. There is nothing else to do.');
+      show('s1');throw x;
+    }
+  }).then(function(){$('back').disabled=false})};
+  $('back').onclick=function(){fail('');finish('Nothing was charged. You can pay by Zelle or check at no additional cost.',true)};
+  $('again').onclick=function(){fail('');show('s1')};
+})();
+</script>
+</body>
+</html>
