@@ -53,10 +53,10 @@
   <main>
     <p class="test" id="test" hidden>Test mode. No real charge is made.</p>
     <h1>Pay online</h1>
-    <p id="load">Loading your invoice&hellip;</p>
+    <p id="load">Loading your payment&hellip;</p>
     <div class="due" id="due" hidden>
-      <div><p class="eyebrow">Invoice</p><p class="ref" id="ref"></p></div>
-      <div><p class="eyebrow">Invoice amount</p><p class="amount" id="base"></p></div>
+      <div><p class="eyebrow" id="kind">Invoice</p><p class="ref" id="ref"></p></div>
+      <div><p class="eyebrow">Amount due</p><p class="amount" id="base"></p></div>
     </div>
     <section id="s1" hidden>
       <div id="card"></div>
@@ -64,7 +64,7 @@
     </section>
     <section id="s2" hidden>
       <dl>
-        <div><dt>Invoice amount</dt><dd id="b"></dd></div>
+        <div><dt>Amount due</dt><dd id="b"></dd></div>
         <div><dt>Credit card surcharge</dt><dd id="f"></dd></div>
         <div><dt>Total</dt><dd id="t"></dd></div>
       </dl>
@@ -100,8 +100,8 @@
     try{
       var c=await api('info');
       $('load').hidden=true;$('test').hidden=c.mode!=='test';
-      $('ref').textContent=c.ref;$('base').textContent=usd(c.base);$('due').hidden=false;
-      if(c.state==='paid')return finish('This invoice is already paid. Thank you.');
+      $('ref').textContent=c.ref;if(c.ref.indexOf('INV-'))$('kind').textContent='Deposit for estimate';$('base').textContent=usd(c.base);$('due').hidden=false;
+      if(c.state==='paid')return finish('This payment is already complete. Thank you.');
       if(c.state==='processing')return finish('Your payment is being processed. There is nothing else to do.');
       if(c.state!=='open')return finish('This payment link is closed. Please call us at (941) 704-3464.');
       if(!window.Stripe)throw Error('The card form could not load. Please refresh the page.');
