@@ -67,15 +67,27 @@ function mustBeOpen(pi) {
   if (!OPEN.includes(pi.status)) throw new Refuse('This payment link is closed. Please call us at (941) 704-3464.', 409);
 }
 
+// The same payment may also have a bank transfer (ACH) link. If that one is under way, never charge the card.
+async function bank(c, pi) {
+  const id = (pi.metadata || {}).ach_pi;
+  if (!id || !OPEN.includes(pi.status)) return '';
+  const st = (await stripe(c, 'GET', 'payment_intents/' + id)).status;
+  return st === 'succeeded' ? 'paid' : st === 'processing' || st === 'requires_capture' ? 'processing' : '';
+}
+async function notByBank(c, pi) {
+  if (await bank(c, pi)) throw new Refuse('A bank transfer for this payment is already in progress. There is nothing else to do.', 409);
+}
+
 async function info(c, d) {
   const f = await load(c, d);
-  const state = f.pi.status === 'succeeded' ? 'paid' : f.pi.status === 'processing' ? 'processing' : OPEN.includes(f.pi.status) ? 'open' : 'closed';
+  const state = await bank(c, f.pi) || (f.pi.status === 'succeeded' ? 'paid' : f.pi.status === 'processing' ? 'processing' : OPEN.includes(f.pi.status) ? 'open' : 'closed');
   return { ref: f.ref, base: f.base, state, mode: c.mode, pk: c.pk };
 }
 
 async function quote(c, d) {
   const f = await load(c, d);
   mustBeOpen(f.pi);
+  await notByBank(c, f.pi);
   if (!/^pm_[A-Za-z0-9_]{5,60}$/.test(d.pm || '')) throw new Refuse('Please check your card details.');
   // Amount goes back to the invoice amount on every try, also after a declined card.
   const pi = await stripe(c, 'POST', 'payment_intents/' + f.pi.id, {
@@ -91,6 +103,7 @@ async function quote(c, d) {
 async function pay(c, d) {
   const { pi, base } = await load(c, d);
   mustBeOpen(pi);
+  await notByBank(c, pi);
   if (pi.status !== 'requires_confirmation' || pi.payment_method !== d.pm) throw new Refuse('Please review the total again.');
   if (!isCredit(await stripe(c, 'GET', 'payment_methods/' + pi.payment_method))) throw new Refuse(NO_CREDIT);
   const fee = surcharge(base, ((pi.amount_details || {}).surcharge || {}).maximum_amount);
