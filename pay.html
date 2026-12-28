@@ -90,7 +90,7 @@
     var r,j;
     try{r=await fetch('/api/pay',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.assign({op:op},link,extra))});j=await r.json()}
     catch(x){throw Error('Connection problem. Please try again.')}
-    if(!r.ok)throw Error(j.error);
+    if(!r.ok)throw Error(typeof j.error==='string'?j.error:'Something went wrong. Please try again or call us at (941) 704-3464.');
     return j;
   }
   async function run(b,f){fail('');b.disabled=true;try{await f()}catch(x){fail(x.message)}b.disabled=false}
