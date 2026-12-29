@@ -83,7 +83,7 @@
   var WARRANTY =
     'Every project includes written coverage:<br>' +
     '&bull; Limited Workmanship Warranty &mdash; 1 year on standard projects, 3 years on projects of $10,000 or more (<b>Presiado Complete Coverage</b>), subject to your written project agreement<br>' +
-    '&bull; Manufacturer Paint Warranty (up to 25 yrs)<br>' +
+    '&bull; Manufacturer Paint Warranty (varies by product)<br>' +
     '&bull; 30-Day Complimentary Touch-Up<br>' +
     '&bull; Lifetime Color Documentation<br>' +
     'If a workmanship defect shows up within your warranty term, we come back and correct it at no cost to you.';
