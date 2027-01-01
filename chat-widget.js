@@ -64,11 +64,11 @@
   var COST = {
     'Interior Painting': 'Interior painting in Sarasota typically runs <b>$2.80&ndash;$6.50 per sq ft</b>. A single bedroom usually lands $350&ndash;$650; a full 3&ndash;4 bedroom home $4,500&ndash;$9,000, including premium paint, prep and priming.',
     'Exterior Painting': 'Exterior painting typically runs <b>$1.50&ndash;$4.50 per sq ft</b> of paintable surface. A 2,000 sq ft home usually lands $3,500&ndash;$7,000. Surface condition, number of stories and stucco vs siding move the number.',
-    'Popcorn / Ceiling Removal': 'Popcorn removal with a smooth refinish runs <b>$500&ndash;$1,500 per room</b>. Small ceiling patches run $200&ndash;$450, and larger repairs or water-stain refinishing $450&ndash;$1,200.',
-    'Water Damage Repair': 'A contained water-stain refinish typically runs <b>$250&ndash;$600</b>. Cutting out and replacing a failed drywall section with texture match and paint runs $600&ndash;$1,800. Larger areas run higher.',
-    'Drywall Repair': 'A single room with light drywall repair plus painting typically runs <b>$1,200&ndash;$2,800</b>. Bigger scopes &mdash; water damage, popcorn removal, a full skim coat plus repaint &mdash; run $3,000&ndash;$8,000+.',
+    'Popcorn / Ceiling Removal': 'Popcorn removal for a single room, up to about 250 sq ft of ceiling, is <b>$1,495</b> with new orange peel texture and flat ceiling paint. Living areas start at $3,750 and a whole home at $8,300. Painted or peeling popcorn, vaulted ceilings, hand texture and smooth finishes are priced on site. Small ceiling patches start at $495 with the texture matched; painting is added to the same written price.',
+    'Water Damage Repair': 'Water damage is <b>priced on site</b>, because we need to see how much drywall has to be replaced. The leak has to be fixed first. The visit is free.',
+    'Drywall Repair': 'A hole, patch or crack <b>starts at $495</b> with the texture matched, before painting. Closing and texturing an area opened by a plumber or electrician starts at $950. A single room with light drywall repair plus painting typically runs <b>$1,200&ndash;$2,800</b>. A full skim coat plus repaint runs $3,000&ndash;$8,000+. Water damage is priced on site.',
     'Drywall Finishing (Level 4/5)': 'A single room with drywall work plus painting typically runs <b>$1,200&ndash;$2,800</b>. Full-room skim coating to a Level 5 finish plus repaint runs $3,000&ndash;$8,000+, depending on square footage and wall condition.',
-    _: 'It depends on the scope. As reference points: a small ceiling or drywall patch starts around $200&ndash;$450, and interior painting runs $2.80&ndash;$6.50 per sq ft.'
+    _: 'It depends on the scope. As reference points: a small ceiling or drywall patch starts at $495 with the texture matched, before painting, and interior painting runs $2.80&ndash;$6.50 per sq ft.'
   };
 
   var TIME = {
